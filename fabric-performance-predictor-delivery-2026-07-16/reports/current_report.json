@@ -1,0 +1,16 @@
+{
+  "schema_version": "2.0",
+  "artifact_id": "20260716T070914Z-6cc27e6fe9-d58d2282",
+  "data_sha256": "6cc27e6fe969fdcaf170a99dc65077e940becc1feccfe1ee0fe32c7cc5f85527",
+  "files": [
+    "data_quality_report.md",
+    "model_report.md",
+    "error_analysis.md",
+    "error_analysis.csv",
+    "model_comparison.csv",
+    "feature_importance.csv",
+    "figures/actual_vs_predicted.png",
+    "figures/residual_plot.png",
+    "figures/feature_importance.png"
+  ]
+}

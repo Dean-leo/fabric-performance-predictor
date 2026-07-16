@@ -1,0 +1,2 @@
+# 可选解释依赖；安装失败不影响核心训练、预测和 permutation importance。
+shap>=0.45,<1
