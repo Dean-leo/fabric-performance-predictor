@@ -1,0 +1,50 @@
+{
+  "schema_version": "2.0",
+  "data_kind": "synthetic_demo",
+  "release_status": "demo_only",
+  "target": "air_permeability",
+  "source_description": "由 scripts/generate_demo_data.py 的人为公式生成，仅用于软件流程测试，不是标准试验数据。",
+  "column_units": {
+    "cotton_ratio": "%",
+    "polyester_ratio": "%",
+    "warp_yarn_linear_density": "tex",
+    "weft_yarn_linear_density": "tex",
+    "warp_density": "threads/10 cm",
+    "weft_density": "threads/10 cm",
+    "fabric_weight": "g/m²",
+    "thickness": "mm",
+    "porosity": "%",
+    "finishing_temperature": "°C",
+    "finishing_time": "min",
+    "air_permeability": "mm/s"
+  },
+  "target_measurement": {
+    "measurement_origin": "synthetic_formula",
+    "standard": null,
+    "pressure_difference_pa": null,
+    "test_area_cm2": null,
+    "conditioning_standard": null,
+    "material_scope": null,
+    "specimen_state": null,
+    "airflow_direction": null,
+    "tested_face": null,
+    "instrument": null,
+    "calibration_date": null,
+    "laboratory": null,
+    "report_id": null,
+    "replicate_policy": null,
+    "aggregation_rule": null,
+    "measurement_date": null
+  },
+  "input_measurements": {
+    "yarn_linear_density": {"measurement_origin": "synthetic_formula", "standard": null, "specimen_source": null, "moisture_basis": null, "ply_definition": null},
+    "thread_density": {"measurement_origin": "synthetic_formula", "standard": null},
+    "mass_per_area": {"measurement_origin": "synthetic_formula", "standard": null, "sampling_option": null},
+    "thickness": {"measurement_origin": "synthetic_formula", "standard": null, "pressure_pa": null},
+    "porosity": {"measurement_origin": "synthetic_formula", "definition": null, "method": null}
+  },
+  "external_validation": {
+    "performed": false,
+    "description": null
+  }
+}
