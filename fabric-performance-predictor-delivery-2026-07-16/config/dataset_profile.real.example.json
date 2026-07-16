@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.0",
+  "data_kind": "real_experiment",
+  "release_status": "research_development",
+  "target": "air_permeability",
+  "source_description": "请写清样品来源、采样时间和原始记录位置，不要只写“实验数据”。",
+  "column_units": {
+    "cotton_ratio": "%",
+    "polyester_ratio": "%",
+    "warp_yarn_linear_density": "Ne (cotton, 840 yd/lb)",
+    "weft_yarn_linear_density": "Ne (cotton, 840 yd/lb)",
+    "warp_density": "threads/in",
+    "weft_density": "threads/in",
+    "fabric_weight": "g/m²",
+    "thickness": "mm",
+    "porosity": "%",
+    "finishing_temperature": "°C",
+    "finishing_time": "min",
+    "air_permeability": "L/(m²·s)"
+  },
+  "target_measurement": {
+    "measurement_origin": "laboratory_measurement",
+    "standard": "GB/T 5453-1997",
+    "pressure_difference_pa": null,
+    "test_area_cm2": null,
+    "conditioning_standard": "GB/T 6529-2008",
+    "material_scope": null,
+    "specimen_state": null,
+    "airflow_direction": null,
+    "tested_face": null,
+    "instrument": null,
+    "calibration_date": null,
+    "laboratory": null,
+    "report_id": null,
+    "replicate_policy": null,
+    "aggregation_rule": null,
+    "measurement_date": null
+  },
+  "input_measurements": {
+    "yarn_linear_density": {
+      "measurement_origin": "laboratory_or_supplier_record",
+      "standard": null,
+      "specimen_source": null,
+      "moisture_basis": null,
+      "ply_definition": null
+    },
+    "thread_density": {
+      "measurement_origin": "laboratory_measurement",
+      "standard": "GB/T 4668-1995"
+    },
+    "mass_per_area": {
+      "measurement_origin": "laboratory_measurement",
+      "standard": "GB/T 4669-2008",
+      "sampling_option": null
+    },
+    "thickness": {
+      "measurement_origin": "laboratory_measurement",
+      "standard": "GB/T 3820-1997",
+      "pressure_pa": null
+    },
+    "porosity": {
+      "measurement_origin": "laboratory_or_calculation",
+      "definition": null,
+      "method": null
+    }
+  },
+  "external_validation": {
+    "performed": false,
+    "description": null
+  }
+}

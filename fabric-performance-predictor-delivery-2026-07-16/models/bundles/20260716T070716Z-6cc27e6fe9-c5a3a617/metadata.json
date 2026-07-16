@@ -1,0 +1,562 @@
+{
+  "schema_version": "2.0",
+  "artifact_id": "20260716T070716Z-6cc27e6fe9-c5a3a617",
+  "project": "织物性能智能预测与可解释分析系统",
+  "created_at_utc": "2026-07-16T07:07:16.449504+00:00",
+  "data_path": "data/demo/fabric_air_permeability_synthetic.csv",
+  "data_sha256": "6cc27e6fe969fdcaf170a99dc65077e940becc1feccfe1ee0fe32c7cc5f85527",
+  "data_contract_sha256": "2bfd5f8f92e101e2c62b97a2ce0d7dac82dd4cde3dcf966a15ce7c324ee5b8e3",
+  "dataset_contract": {
+    "schema_version": "2.0",
+    "data_kind": "synthetic_demo",
+    "release_status": "demo_only",
+    "target": "air_permeability",
+    "source_description": "由 scripts/generate_demo_data.py 的人为公式生成，仅用于软件流程测试，不是标准试验数据。",
+    "column_units": {
+      "cotton_ratio": "%",
+      "polyester_ratio": "%",
+      "warp_yarn_linear_density": "tex",
+      "weft_yarn_linear_density": "tex",
+      "warp_density": "threads/10 cm",
+      "weft_density": "threads/10 cm",
+      "fabric_weight": "g/m²",
+      "thickness": "mm",
+      "porosity": "%",
+      "finishing_temperature": "°C",
+      "finishing_time": "min",
+      "air_permeability": "mm/s"
+    },
+    "target_measurement": {
+      "measurement_origin": "synthetic_formula",
+      "standard": null,
+      "pressure_difference_pa": null,
+      "test_area_cm2": null,
+      "conditioning_standard": null,
+      "material_scope": null,
+      "specimen_state": null,
+      "airflow_direction": null,
+      "tested_face": null,
+      "instrument": null,
+      "calibration_date": null,
+      "laboratory": null,
+      "report_id": null,
+      "replicate_policy": null,
+      "aggregation_rule": null,
+      "measurement_date": null
+    },
+    "input_measurements": {
+      "yarn_linear_density": {
+        "measurement_origin": "synthetic_formula",
+        "standard": null,
+        "specimen_source": null,
+        "moisture_basis": null,
+        "ply_definition": null
+      },
+      "thread_density": {
+        "measurement_origin": "synthetic_formula",
+        "standard": null
+      },
+      "mass_per_area": {
+        "measurement_origin": "synthetic_formula",
+        "standard": null,
+        "sampling_option": null
+      },
+      "thickness": {
+        "measurement_origin": "synthetic_formula",
+        "standard": null,
+        "pressure_pa": null
+      },
+      "porosity": {
+        "measurement_origin": "synthetic_formula",
+        "definition": null,
+        "method": null
+      }
+    },
+    "external_validation": {
+      "performed": false,
+      "description": null
+    }
+  },
+  "data_kind": "synthetic_demo",
+  "is_demo_synthetic": true,
+  "release_status": "demo_only",
+  "prediction_enabled": false,
+  "prediction_blocking_reasons": [
+    "当前模型来自人为合成公式，不是标准实验数据",
+    "数据契约发布状态为 demo_only"
+  ],
+  "rows_total": 240,
+  "rows_train": 192,
+  "rows_test": 48,
+  "target": "air_permeability",
+  "target_name_zh": "透气率",
+  "target_definition": "规定压差下，垂直通过规定试验面积的空气体积流量除以该面积。",
+  "target_unit": "mm/s",
+  "target_measurement": {
+    "measurement_origin": "synthetic_formula",
+    "standard": null,
+    "pressure_difference_pa": null,
+    "test_area_cm2": null,
+    "conditioning_standard": null,
+    "material_scope": null,
+    "specimen_state": null,
+    "airflow_direction": null,
+    "tested_face": null,
+    "instrument": null,
+    "calibration_date": null,
+    "laboratory": null,
+    "report_id": null,
+    "replicate_policy": null,
+    "aggregation_rule": null,
+    "measurement_date": null
+  },
+  "target_range": {
+    "train_min": 70.28,
+    "train_max": 257.68,
+    "test_min": 68.5,
+    "test_max": 204.34
+  },
+  "features": [
+    "cotton_ratio",
+    "polyester_ratio",
+    "warp_yarn_linear_density",
+    "weft_yarn_linear_density",
+    "warp_density",
+    "weft_density",
+    "fabric_weight",
+    "thickness",
+    "porosity",
+    "finishing_temperature",
+    "finishing_time",
+    "fiber_type",
+    "weave_type",
+    "finishing_type"
+  ],
+  "numeric_features": [
+    "cotton_ratio",
+    "polyester_ratio",
+    "warp_yarn_linear_density",
+    "weft_yarn_linear_density",
+    "warp_density",
+    "weft_density",
+    "fabric_weight",
+    "thickness",
+    "porosity",
+    "finishing_temperature",
+    "finishing_time"
+  ],
+  "categorical_features": [
+    "fiber_type",
+    "weave_type",
+    "finishing_type"
+  ],
+  "field_schema": {
+    "cotton_ratio": {
+      "label_zh": "棉纤维质量比例",
+      "kind": "numeric",
+      "quantity": "percentage",
+      "canonical_unit": "%",
+      "physical_min": 0.0,
+      "physical_max": 100.0
+    },
+    "polyester_ratio": {
+      "label_zh": "涤纶质量比例",
+      "kind": "numeric",
+      "quantity": "percentage",
+      "canonical_unit": "%",
+      "physical_min": 0.0,
+      "physical_max": 100.0
+    },
+    "warp_yarn_linear_density": {
+      "label_zh": "经纱线密度（纱支）",
+      "kind": "numeric",
+      "quantity": "yarn_linear_density",
+      "canonical_unit": "tex",
+      "physical_min_exclusive": 0.0
+    },
+    "weft_yarn_linear_density": {
+      "label_zh": "纬纱线密度（纱支）",
+      "kind": "numeric",
+      "quantity": "yarn_linear_density",
+      "canonical_unit": "tex",
+      "physical_min_exclusive": 0.0
+    },
+    "warp_density": {
+      "label_zh": "经密",
+      "kind": "numeric",
+      "quantity": "thread_density",
+      "canonical_unit": "threads/10 cm",
+      "physical_min_exclusive": 0.0
+    },
+    "weft_density": {
+      "label_zh": "纬密",
+      "kind": "numeric",
+      "quantity": "thread_density",
+      "canonical_unit": "threads/10 cm",
+      "physical_min_exclusive": 0.0
+    },
+    "fabric_weight": {
+      "label_zh": "织物单位面积质量",
+      "kind": "numeric",
+      "quantity": "mass_per_area",
+      "canonical_unit": "g/m²",
+      "physical_min_exclusive": 0.0
+    },
+    "thickness": {
+      "label_zh": "厚度",
+      "kind": "numeric",
+      "quantity": "length",
+      "canonical_unit": "mm",
+      "physical_min_exclusive": 0.0,
+      "method_note": "厚度必须同时记录测量压力；只有长度单位相同并不代表测试结果可比。"
+    },
+    "porosity": {
+      "label_zh": "孔隙率",
+      "kind": "numeric",
+      "quantity": "percentage",
+      "canonical_unit": "%",
+      "physical_min": 0.0,
+      "physical_max": 100.0
+    },
+    "finishing_temperature": {
+      "label_zh": "整理温度",
+      "kind": "numeric",
+      "quantity": "temperature",
+      "canonical_unit": "°C",
+      "physical_min": -273.15
+    },
+    "finishing_time": {
+      "label_zh": "整理时间",
+      "kind": "numeric",
+      "quantity": "time",
+      "canonical_unit": "min",
+      "physical_min": 0.0
+    },
+    "fiber_type": {
+      "label_zh": "纤维种类",
+      "kind": "categorical"
+    },
+    "weave_type": {
+      "label_zh": "织物组织",
+      "kind": "categorical"
+    },
+    "finishing_type": {
+      "label_zh": "后整理方式",
+      "kind": "categorical"
+    }
+  },
+  "canonical_units": {
+    "cotton_ratio": "%",
+    "polyester_ratio": "%",
+    "warp_yarn_linear_density": "tex",
+    "weft_yarn_linear_density": "tex",
+    "warp_density": "threads/10 cm",
+    "weft_density": "threads/10 cm",
+    "fabric_weight": "g/m²",
+    "thickness": "mm",
+    "porosity": "%",
+    "finishing_temperature": "°C",
+    "finishing_time": "min",
+    "air_permeability": "mm/s"
+  },
+  "source_units": {
+    "cotton_ratio": "%",
+    "polyester_ratio": "%",
+    "warp_yarn_linear_density": "tex",
+    "weft_yarn_linear_density": "tex",
+    "warp_density": "threads/10 cm",
+    "weft_density": "threads/10 cm",
+    "fabric_weight": "g/m²",
+    "thickness": "mm",
+    "porosity": "%",
+    "finishing_temperature": "°C",
+    "finishing_time": "min",
+    "air_permeability": "mm/s"
+  },
+  "excluded_columns": [
+    "sample_id",
+    "batch_id"
+  ],
+  "split": {
+    "method": "GroupShuffleSplit",
+    "group_column": "batch_id",
+    "groups_total": 40,
+    "groups_train": 32,
+    "groups_test": 8
+  },
+  "cross_validation": {
+    "method": "GroupKFold",
+    "n_splits": 5,
+    "group_column": "batch_id"
+  },
+  "random_state": 42,
+  "best_model": "Ridge",
+  "best_model_parameters": {
+    "alpha": 1.0,
+    "copy_X": true,
+    "fit_intercept": true,
+    "max_iter": null,
+    "positive": false,
+    "random_state": null,
+    "solver": "auto",
+    "tol": 0.0001
+  },
+  "tuning_best_parameters": null,
+  "model_quality_gate": {
+    "selected_cv_rmse": 12.034119126886088,
+    "dummy_cv_rmse": 38.16060374656436,
+    "beats_dummy": true
+  },
+  "metrics": {
+    "mae": 7.405425972527905,
+    "rmse": 9.443514161406819,
+    "r2": 0.9076635148285446,
+    "medae": 5.716798803486597
+  },
+  "holdout_absolute_error": {
+    "median": 5.716798803486597,
+    "p90": 16.349818619050467,
+    "note": "留出测试批次的描述性绝对误差分位数，不是单样品置信区间。"
+  },
+  "model_comparison": [
+    {
+      "model": "Ridge",
+      "test_mae": 7.405425972527905,
+      "test_rmse": 9.443514161406819,
+      "test_r2": 0.9076635148285446,
+      "test_medae": 5.716798803486597,
+      "cv_mae_mean": 10.1138469718893,
+      "cv_mae_std": 0.42828716024939706,
+      "cv_rmse_mean": 12.034119126886088,
+      "cv_rmse_std": 0.2280147173752224,
+      "cv_r2_mean": 0.8961049548101647,
+      "cv_r2_std": 0.007681968577665763
+    },
+    {
+      "model": "Ridge（有限调参）",
+      "test_mae": 7.405425972527905,
+      "test_rmse": 9.443514161406819,
+      "test_r2": 0.9076635148285446,
+      "test_medae": 5.716798803486597,
+      "cv_mae_mean": null,
+      "cv_mae_std": null,
+      "cv_rmse_mean": 12.034119126886088,
+      "cv_rmse_std": null,
+      "cv_r2_mean": null,
+      "cv_r2_std": null
+    },
+    {
+      "model": "GradientBoostingRegressor",
+      "test_mae": 9.199055637807588,
+      "test_rmse": 11.738123162944657,
+      "test_r2": 0.8573396151704485,
+      "test_medae": 8.043097970339161,
+      "cv_mae_mean": 11.481458107689399,
+      "cv_mae_std": 0.9394918043124646,
+      "cv_rmse_mean": 14.179958916213872,
+      "cv_rmse_std": 0.8837301125357693,
+      "cv_r2_mean": 0.8554172407690988,
+      "cv_r2_std": 0.01908159464228604
+    },
+    {
+      "model": "HistGradientBoostingRegressor",
+      "test_mae": 8.548251850310306,
+      "test_rmse": 11.511652818864404,
+      "test_r2": 0.862791368276732,
+      "test_medae": 6.140054448373405,
+      "cv_mae_mean": 11.966945857189673,
+      "cv_mae_std": 0.38164763956196696,
+      "cv_rmse_mean": 15.377657234995752,
+      "cv_rmse_std": 0.8784739833265197,
+      "cv_r2_mean": 0.829952669250714,
+      "cv_r2_std": 0.0217379813885863
+    },
+    {
+      "model": "RandomForestRegressor",
+      "test_mae": 10.861759324687029,
+      "test_rmse": 13.176998693080447,
+      "test_r2": 0.8202209534618834,
+      "test_medae": 9.605656205908204,
+      "cv_mae_mean": 12.453432214423456,
+      "cv_mae_std": 1.494565189067914,
+      "cv_rmse_mean": 15.694296937286861,
+      "cv_rmse_std": 1.7244679740452158,
+      "cv_r2_mean": 0.8234503758489901,
+      "cv_r2_std": 0.028494147822919848
+    },
+    {
+      "model": "DummyRegressor",
+      "test_mae": 25.918055555555554,
+      "test_rmse": 32.01695991536708,
+      "test_r2": -0.06136864033285172,
+      "test_medae": 25.065000000000005,
+      "cv_mae_mean": 31.00406018315018,
+      "cv_mae_std": 1.0258458582685621,
+      "cv_rmse_mean": 38.16060374656436,
+      "cv_rmse_std": 1.606011805360314,
+      "cv_r2_mean": -0.04132416636950298,
+      "cv_r2_std": 0.045963828513640836
+    }
+  ],
+  "numeric_ranges": {
+    "cotton_ratio": {
+      "min": 0.7,
+      "max": 99.2
+    },
+    "polyester_ratio": {
+      "min": 0.8,
+      "max": 99.3
+    },
+    "warp_yarn_linear_density": {
+      "min": 10.0,
+      "max": 40.0
+    },
+    "weft_yarn_linear_density": {
+      "min": 10.0,
+      "max": 39.9
+    },
+    "warp_density": {
+      "min": 190.0,
+      "max": 393.0
+    },
+    "weft_density": {
+      "min": 150.0,
+      "max": 360.0
+    },
+    "fabric_weight": {
+      "min": 90.0,
+      "max": 251.7
+    },
+    "thickness": {
+      "min": 0.24,
+      "max": 0.67
+    },
+    "porosity": {
+      "min": 28.0,
+      "max": 49.5
+    },
+    "finishing_temperature": {
+      "min": 100.0,
+      "max": 190.0
+    },
+    "finishing_time": {
+      "min": 1.0,
+      "max": 8.0
+    }
+  },
+  "categorical_values": {
+    "fiber_type": [
+      "cotton",
+      "cotton/polyester",
+      "polyester"
+    ],
+    "weave_type": [
+      "plain",
+      "satin",
+      "twill"
+    ],
+    "finishing_type": [
+      "none",
+      "resin",
+      "softener"
+    ]
+  },
+  "feature_importance": [
+    {
+      "feature": "porosity",
+      "importance_mean": 22.82757299200919,
+      "importance_std": 1.9319432884579877
+    },
+    {
+      "feature": "weave_type",
+      "importance_mean": 12.701502823162466,
+      "importance_std": 0.9085682317770019
+    },
+    {
+      "feature": "warp_density",
+      "importance_mean": 5.09773345211691,
+      "importance_std": 0.719909947956226
+    },
+    {
+      "feature": "finishing_type",
+      "importance_mean": 3.794950498628438,
+      "importance_std": 0.7929611733346503
+    },
+    {
+      "feature": "weft_density",
+      "importance_mean": 2.4134593165559957,
+      "importance_std": 0.5023221500690205
+    },
+    {
+      "feature": "fiber_type",
+      "importance_mean": 0.23815065162968288,
+      "importance_std": 0.23399646019244014
+    },
+    {
+      "feature": "warp_yarn_linear_density",
+      "importance_mean": 0.19942440249384127,
+      "importance_std": 0.09360531894670776
+    },
+    {
+      "feature": "finishing_temperature",
+      "importance_mean": 0.13640757372035686,
+      "importance_std": 0.07261301661441398
+    },
+    {
+      "feature": "weft_yarn_linear_density",
+      "importance_mean": 0.1296446861191615,
+      "importance_std": 0.12437761705725994
+    },
+    {
+      "feature": "finishing_time",
+      "importance_mean": 0.03485537393285476,
+      "importance_std": 0.03532053931965446
+    },
+    {
+      "feature": "polyester_ratio",
+      "importance_mean": 0.012306724812435998,
+      "importance_std": 0.12320373319582076
+    },
+    {
+      "feature": "cotton_ratio",
+      "importance_mean": 0.012306724812430966,
+      "importance_std": 0.1232037331958143
+    },
+    {
+      "feature": "thickness",
+      "importance_mean": -0.023509600778239974,
+      "importance_std": 0.2187411473158742
+    },
+    {
+      "feature": "fabric_weight",
+      "importance_mean": -0.038703278870127665,
+      "importance_std": 0.043784414887804726
+    }
+  ],
+  "invalid_numeric_values": {
+    "cotton_ratio": 0,
+    "polyester_ratio": 0,
+    "warp_yarn_linear_density": 0,
+    "weft_yarn_linear_density": 0,
+    "warp_density": 0,
+    "weft_density": 0,
+    "fabric_weight": 0,
+    "thickness": 0,
+    "porosity": 0,
+    "finishing_temperature": 0,
+    "finishing_time": 0,
+    "air_permeability": 0
+  },
+  "explanation": {
+    "available": "false",
+    "message": "SHAP 未安装或不可用（ModuleNotFoundError）；已使用 permutation importance。"
+  },
+  "software": {
+    "python": "3.12.13",
+    "pandas": "2.3.3",
+    "numpy": "2.5.1",
+    "scikit_learn": "1.9.0",
+    "joblib": "1.5.3"
+  },
+  "model_sha256": "b0f19770f6a492117aedc7d79483fa5847bac59a65c0fb160a58a8bbf86ba0aa"
+}
